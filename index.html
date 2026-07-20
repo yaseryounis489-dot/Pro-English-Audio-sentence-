@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pro English Academy — Audio Reader</title>
+<meta name="description" content="Listen to every English sentence from the Pro English Academy book series, level by level, page by page.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== HOME ===== -->
+  <section id="screen-home" class="screen">
+    <div class="home-hero">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </div>
+      <h1>Pro English Academy</h1>
+      <p>Listen to every sentence, out loud, in English</p>
+    </div>
+
+    <div class="level-grid" id="level-grid"></div>
+
+    <div class="home-footer">
+      <button class="link-btn" id="about-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        Tap a level, then tap any sentence to hear it
+      </button>
+    </div>
+
+    <div class="qr-card">
+      <img id="qr-img" alt="QR code to this app" src="">
+      <div class="qt"><b>Scan to open on your phone.</b><br>Print this page in the book so any reader can open the audio app instantly.</div>
+    </div>
+  </section>
+
+  <!-- ===== TABLE OF CONTENTS ===== -->
+  <section id="screen-toc" class="screen">
+    <div class="topbar">
+      <button class="iconbtn" id="toc-back" aria-label="Back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="topbar-title">
+        <div class="kicker" id="toc-kicker">Level</div>
+        <h2 id="toc-title">Table of Contents</h2>
+      </div>
+    </div>
+
+    <div class="toc-jump">
+      <input id="toc-jump-input" type="number" inputmode="numeric" placeholder="Jump to page number…">
+      <button id="toc-jump-go">Go</button>
+    </div>
+    <div class="toc-jump-label">Type the page number printed in your book to go straight there</div>
+
+    <div class="unit-list" id="unit-list"></div>
+  </section>
+
+  <!-- ===== READER ===== -->
+  <section id="screen-reader" class="screen">
+    <div class="topbar">
+      <button class="iconbtn" id="reader-back" aria-label="Back to contents">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="topbar-title">
+        <div class="kicker" id="reader-kicker">Level</div>
+        <h2 id="reader-title">Unit</h2>
+      </div>
+    </div>
+
+    <div class="reader-controls">
+      <span class="page-pill" id="page-pill">Page —</span>
+      <div class="speed-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+        <input id="speed-range" type="range" min="0.6" max="1.4" step="0.1" value="1">
+        <span class="speed-val" id="speed-val">1.0x</span>
+      </div>
+    </div>
+
+    <div class="toc-jump" style="margin-top:12px;">
+      <input id="reader-jump-input" type="number" inputmode="numeric" placeholder="Jump to page number…">
+      <button id="reader-jump-go">Go</button>
+    </div>
+
+    <div class="playall-wrap">
+      <button class="playall-btn" id="playall-btn">
+        <svg id="playall-icon" viewBox="0 0 24 24" fill="none"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>
+        <span id="playall-label">Play this page</span>
+      </button>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="pager">
+      <button id="prev-page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        Previous
+      </button>
+      <button id="next-page">
+        Next
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  // QR code — replace SITE_URL after publishing (e.g. GitHub Pages URL), then this auto-generates.
+  const SITE_URL = window.location.href;
+  document.getElementById('qr-img').src =
+    'https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=' + encodeURIComponent(SITE_URL);
+</script>
+</body>
+</html>
